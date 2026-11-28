@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Solomon Oluwadunsin Falabake" />
+    <meta
+      name="description"
+      content="FinTrack is a responsive personal finance and Nigerian Naira (₦) budgeting web application for tracking income, expenses, and savings rate."
+    />
+    <title>FinTrack | Smart Naira Personal Finance</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <header id="main-header" class="site-header"></header>
+
+    <main class="container">
+      <div id="alert-container" aria-live="polite"></div>
+
+      <!-- 4 Dynamic KPI Summary Cards -->
+      <section id="kpi-section" class="kpi-grid" aria-label="Financial Summary">
+        <article class="kpi-card kpi-balance">
+          <p class="kpi-label">Total Balance</p>
+          <p id="kpi-balance" class="kpi-value">₦0.00</p>
+          <span class="kpi-sub">Net available funds</span>
+        </article>
+        <article class="kpi-card kpi-income">
+          <p class="kpi-label">Total Income</p>
+          <p id="kpi-income" class="kpi-value">₦0.00</p>
+          <span class="kpi-sub">All recorded inflows</span>
+        </article>
+        <article class="kpi-card kpi-expenses">
+          <p class="kpi-label">Total Expenses</p>
+          <p id="kpi-expenses" class="kpi-value">₦0.00</p>
+          <span class="kpi-sub">All recorded spending</span>
+        </article>
+        <article class="kpi-card kpi-savings">
+          <p class="kpi-label">Savings Rate</p>
+          <p id="kpi-savings" class="kpi-value">0.0%</p>
+          <span id="kpi-savings-status" class="kpi-sub">Target: 20%+</span>
+        </article>
+      </section>
+
+      <div class="dashboard-layout">
+        <!-- Add / Edit Transaction Form -->
+        <section
+          id="transaction-form-section"
+          class="panel"
+          aria-labelledby="form-heading"
+        >
+          <div class="panel-header">
+            <h1 id="form-heading">Add Transaction</h1>
+            <button
+              type="button"
+              id="cancel-edit-btn"
+              class="btn btn-secondary hidden"
+            >
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="transaction-form" novalidate>
+            <input type="hidden" id="tx-id" name="id" />
+
+            <div class="form-group">
+              <label for="tx-title">Description</label>
+              <input
+                type="text"
+                id="tx-title"
+                name="title"
+                placeholder="e.g., Monthly Salary, Groceries at Shoprite"
+                maxlength="80"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tx-amount">Amount (₦)</label>
+                <input
+                  type="number"
+                  id="tx-amount"
+                  name="amount"
+                  placeholder="15000"
+                  min="0.01"
+                  step="0.01"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="tx-type">Type</label>
+                <select id="tx-type" name="type" required>
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tx-category">Category</label>
+                <select id="tx-category" name="category" required></select>
+              </div>
+
+              <div class="form-group">
+                <label for="tx-date">Date</label>
+                <input type="date" id="tx-date" name="date" required />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="btn btn-primary btn-full"
+            >
+              Add Transaction
+            </button>
+          </form>
+        </section>
+
+        <!-- Transaction Ledger & Filters -->
+        <section
+          id="ledger-section"
+          class="panel"
+          aria-labelledby="ledger-heading"
+        >
+          <div class="panel-header">
+            <h2 id="ledger-heading">Recent Transactions</h2>
+            <span id="tx-count" class="count-pill">0 entries</span>
+          </div>
+
+          <div class="filter-bar">
+            <label class="sr-only" for="filter-type">Filter by type</label>
+            <select id="filter-type">
+              <option value="all">All Types</option>
+              <option value="income">Income Only</option>
+              <option value="expense">Expenses Only</option>
+            </select>
+
+            <label class="sr-only" for="filter-category"
+              >Filter by category</label
+            >
+            <select id="filter-category">
+              <option value="all">All Categories</option>
+            </select>
+
+            <label class="sr-only" for="filter-search"
+              >Search transactions</label
+            >
+            <input
+              type="search"
+              id="filter-search"
+              placeholder="Search description..."
+            />
+          </div>
+
+          <ul id="transaction-list" class="tx-list" aria-live="polite"></ul>
+          <p id="empty-state" class="empty-state">
+            No transactions yet. Add your first Nigerian Naira (₦) income or
+            expense to begin tracking.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer id="main-footer" class="site-footer"></footer>
+  </body>
+</html>

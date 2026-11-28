@@ -1,0 +1,74 @@
+[
+  {
+    "id": "food",
+    "name": "Food & Groceries",
+    "type": "expense",
+    "color": "#15803d"
+  },
+  {
+    "id": "transport",
+    "name": "Transport & Fuel",
+    "type": "expense",
+    "color": "#1d4ed8"
+  },
+  {
+    "id": "housing",
+    "name": "Rent & Housing",
+    "type": "expense",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "utilities",
+    "name": "Power & Utilities",
+    "type": "expense",
+    "color": "#b45309"
+  },
+  {
+    "id": "data",
+    "name": "Airtime & Data",
+    "type": "expense",
+    "color": "#0e7490"
+  },
+  {
+    "id": "education",
+    "name": "Education & Books",
+    "type": "expense",
+    "color": "#4338ca"
+  },
+  {
+    "id": "health",
+    "name": "Healthcare",
+    "type": "expense",
+    "color": "#be123c"
+  },
+  {
+    "id": "other-expense",
+    "name": "Miscellaneous",
+    "type": "expense",
+    "color": "#475569"
+  },
+  {
+    "id": "salary",
+    "name": "Salary & Wages",
+    "type": "income",
+    "color": "#047857"
+  },
+  {
+    "id": "freelance",
+    "name": "Freelance & Side Gig",
+    "type": "income",
+    "color": "#0369a1"
+  },
+  {
+    "id": "allowance",
+    "name": "Allowance & Stipend",
+    "type": "income",
+    "color": "#6d28d9"
+  },
+  {
+    "id": "other-income",
+    "name": "Other Income",
+    "type": "income",
+    "color": "#0f766e"
+  }
+]
