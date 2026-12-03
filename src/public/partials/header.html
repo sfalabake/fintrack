@@ -6,9 +6,23 @@
       <small>Smart Naira Budgeting</small>
     </span>
   </a>
+
   <nav class="main-nav" aria-label="Primary Navigation">
     <a href="#kpi-section">Overview</a>
-    <a href="#transaction-form-section">Add Entry</a>
-    <a href="#ledger-section">Transactions</a>
+    <a href="#budgets-section">Budgets</a>
+    <a href="#analytics-section">Insights</a>
+    <a href="#ledger-section">Ledger</a>
   </nav>
+
+  <div class="header-currency" title="Switch display currency">
+    <label for="header-currency-select" class="sr-only">Display Currency</label>
+    <span class="currency-pill-label">Display:</span>
+    <select id="header-currency-select" aria-label="Display Currency">
+      <option value="NGN" selected>₦ NGN</option>
+      <option value="USD">$ USD</option>
+      <option value="GBP">£ GBP</option>
+      <option value="EUR">€ EUR</option>
+      <option value="CAD">C$ CAD</option>
+    </select>
+  </div>
 </div>

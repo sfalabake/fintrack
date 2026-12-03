@@ -1,3 +1,11 @@
+const CURRENCY_SYMBOLS = {
+  NGN: "₦",
+  USD: "$",
+  GBP: "£",
+  EUR: "€",
+  CAD: "C$",
+};
+
 export function qs(selector, parent = document) {
   return parent.querySelector(selector);
 }
@@ -24,6 +32,22 @@ export function formatNaira(amount) {
     maximumFractionDigits: 2,
   });
   return `${sign}₦${formatted}`;
+}
+
+export function formatCurrency(amountNgn, currency = "NGN", rates = null) {
+  const num = Number(amountNgn);
+  if (Number.isNaN(num)) return `${CURRENCY_SYMBOLS[currency] || "₦"}0.00`;
+
+  const rate =
+    currency === "NGN" || !rates || !rates[currency] ? 1 : rates[currency];
+  const converted = num * rate;
+  const symbol = CURRENCY_SYMBOLS[currency] || `${currency} `;
+  const sign = converted < 0 ? "-" : "";
+  const formatted = Math.abs(converted).toLocaleString("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return `${sign}${symbol}${formatted}`;
 }
 
 export function alertMessage(message, type = "info", scroll = true) {

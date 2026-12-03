@@ -6,7 +6,7 @@
     <meta name="author" content="Solomon Oluwadunsin Falabake" />
     <meta
       name="description"
-      content="FinTrack is a responsive personal finance and Nigerian Naira (₦) budgeting web application for tracking income, expenses, and savings rate."
+      content="FinTrack is a responsive personal finance and Nigerian Naira (₦) budgeting web application with live currency conversion, monthly budgets, spending visuals, and World Bank Nigeria inflation tracking."
     />
     <title>FinTrack | Smart Naira Personal Finance</title>
     <link rel="stylesheet" href="/css/style.css" />
@@ -42,6 +42,7 @@
         </article>
       </section>
 
+      <!-- Row 1: Transaction Form + Recent Transactions Ledger -->
       <div class="dashboard-layout">
         <!-- Add / Edit Transaction Form -->
         <section
@@ -120,7 +121,7 @@
           </form>
         </section>
 
-        <!-- Transaction Ledger & Filters -->
+        <!-- Transaction Ledger & Enhanced Filters -->
         <section
           id="ledger-section"
           class="panel"
@@ -129,6 +130,27 @@
           <div class="panel-header">
             <h2 id="ledger-heading">Recent Transactions</h2>
             <span id="tx-count" class="count-pill">0 entries</span>
+          </div>
+
+          <!-- Quick Type Toggle Pills -->
+          <div
+            class="type-pills"
+            role="group"
+            aria-label="Filter by transaction type"
+          >
+            <button
+              type="button"
+              class="pill-btn active"
+              data-filter-type="all"
+            >
+              All
+            </button>
+            <button type="button" class="pill-btn" data-filter-type="income">
+              Income
+            </button>
+            <button type="button" class="pill-btn" data-filter-type="expense">
+              Expense
+            </button>
           </div>
 
           <div class="filter-bar">
@@ -154,12 +176,169 @@
               id="filter-search"
               placeholder="Search description..."
             />
+
+            <button
+              type="button"
+              id="clear-filters-btn"
+              class="btn btn-secondary"
+            >
+              Reset
+            </button>
           </div>
 
           <ul id="transaction-list" class="tx-list" aria-live="polite"></ul>
           <p id="empty-state" class="empty-state">
             No transactions yet. Add your first Nigerian Naira (₦) income or
             expense to begin tracking.
+          </p>
+        </section>
+      </div>
+
+      <!-- Row 2: Monthly Category Budgets + Live Currency Converter -->
+      <div class="secondary-grid">
+        <!-- Monthly Category Budgets -->
+        <section
+          id="budgets-section"
+          class="panel"
+          aria-labelledby="budgets-heading"
+        >
+          <div class="panel-header">
+            <h2 id="budgets-heading">Monthly Category Budgets</h2>
+            <span id="budget-alert-pill" class="count-pill">All on track</span>
+          </div>
+
+          <form id="budget-form" class="budget-form" novalidate>
+            <div class="form-group">
+              <label for="budget-category">Expense Category</label>
+              <select id="budget-category" required></select>
+            </div>
+            <div class="form-group">
+              <label for="budget-limit">Monthly Limit (₦)</label>
+              <input
+                type="number"
+                id="budget-limit"
+                min="1"
+                step="100"
+                placeholder="50000"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary budget-save-btn">
+              Set Limit
+            </button>
+          </form>
+
+          <div id="budget-list" class="budget-list" aria-live="polite"></div>
+        </section>
+
+        <!-- Live ₦ Currency Converter Widget -->
+        <section
+          id="converter-section"
+          class="panel"
+          aria-labelledby="converter-heading"
+        >
+          <div class="panel-header">
+            <h2 id="converter-heading">Live ₦ Currency Converter</h2>
+            <button
+              type="button"
+              id="refresh-rates-btn"
+              class="btn btn-secondary"
+            >
+              Refresh
+            </button>
+          </div>
+
+          <div class="converter-controls">
+            <div class="form-group">
+              <label for="converter-amount">Amount in Naira (₦)</label>
+              <input
+                type="number"
+                id="converter-amount"
+                value="100000"
+                min="0"
+                step="100"
+              />
+            </div>
+            <div class="form-group">
+              <label for="converter-target">Convert To</label>
+              <select id="converter-target">
+                <option value="USD">USD — US Dollar ($)</option>
+                <option value="GBP">GBP — British Pound (£)</option>
+                <option value="EUR">EUR — Euro (€)</option>
+                <option value="CAD">CAD — Canadian Dollar (C$)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="converter-result-box" aria-live="polite">
+            <p class="converter-label">Converted Value</p>
+            <p id="converter-output" class="converter-output">
+              Loading rates...
+            </p>
+            <p id="converter-unit-rate" class="converter-meta"></p>
+          </div>
+
+          <div id="quick-rates-grid" class="quick-rates-grid"></div>
+          <p id="rates-updated" class="converter-footnote">
+            Fetching ExchangeRate-API...
+          </p>
+        </section>
+      </div>
+
+      <!-- Row 3: Spending Distribution + Nigeria Inflation Trend -->
+      <div id="analytics-section" class="secondary-grid">
+        <!-- Spending Distribution (Conic-Gradient Donut on Desktop / Segmented Bar on Mobile) -->
+        <section class="panel" aria-labelledby="spending-heading">
+          <div class="panel-header">
+            <h2 id="spending-heading">Spending Distribution</h2>
+            <span class="count-pill">Expenses by Category</span>
+          </div>
+
+          <div class="spending-visual-wrap">
+            <!-- Desktop pure-CSS conic-gradient donut -->
+            <div
+              class="donut-wrapper"
+              aria-label="Expense distribution donut chart"
+            >
+              <div id="spending-donut" class="spending-donut">
+                <div class="donut-hole">
+                  <span class="donut-caption">Total Spent</span>
+                  <strong id="donut-total">₦0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile pure-CSS segmented horizontal bar -->
+            <div
+              id="spending-segmented-bar"
+              class="segmented-bar"
+              aria-label="Expense distribution segmented bar"
+            ></div>
+
+            <ul id="spending-legend" class="spending-legend"></ul>
+          </div>
+
+          <p id="spending-empty" class="empty-state">
+            Log at least one expense to visualize your spending breakdown.
+          </p>
+        </section>
+
+        <!-- Nigeria Inflation Trend (World Bank CPI 2021–2025) -->
+        <section class="panel" aria-labelledby="inflation-heading">
+          <div class="panel-header">
+            <h2 id="inflation-heading">Nigeria Inflation Trend (2021–2025)</h2>
+            <span id="inflation-meta" class="count-pill"
+              >Loading World Bank...</span
+            >
+          </div>
+
+          <div
+            id="inflation-bars"
+            class="inflation-chart"
+            aria-live="polite"
+          ></div>
+          <p id="inflation-comparison" class="inflation-callout">
+            Fetching Nigeria annual CPI inflation from the World Bank API...
           </p>
         </section>
       </div>
