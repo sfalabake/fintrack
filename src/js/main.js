@@ -13,6 +13,7 @@ import {
   loadHeaderFooter,
   getLocalStorage,
   setLocalStorage,
+  exportTransactionsToCSV,
 } from "./utils.mjs";
 
 const CURRENCY_PREF_KEY = "fintrack_display_currency";
@@ -464,6 +465,28 @@ function handleListClick(event) {
   }
 }
 
+function handleExportCSV() {
+  const toExport = manager.filter({
+    type: qs("#filter-type").value,
+    category: qs("#filter-category").value,
+    search: qs("#filter-search").value,
+  });
+
+  if (toExport.length === 0) {
+    alertMessage("No matching transactions to export.", "info", false);
+    return;
+  }
+
+  exportTransactionsToCSV(toExport, getCategoryName);
+  alertMessage(
+    `Exported ${toExport.length} transaction${
+      toExport.length === 1 ? "" : "s"
+    } to CSV.`,
+    "success",
+    false
+  );
+}
+
 async function init() {
   try {
     await Promise.all([loadHeaderFooter(), loadCategories()]);
@@ -503,7 +526,7 @@ async function init() {
     qs("#cancel-edit-btn").addEventListener("click", resetForm);
     qs("#transaction-list").addEventListener("click", handleListClick);
 
-    // Filter listeners (dropdowns, live search, pills, reset)
+    // Filter & Export listeners
     qs("#filter-type").addEventListener("change", (e) => {
       syncTypePills(e.target.value);
       renderTransactions();
@@ -525,6 +548,7 @@ async function init() {
       syncTypePills("all");
       renderTransactions();
     });
+    qs("#export-csv-btn")?.addEventListener("click", handleExportCSV);
 
     // Budget form listener
     qs("#budget-form").addEventListener("submit", handleBudgetSubmit);
